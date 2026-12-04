@@ -1,0 +1,12 @@
+__pycache__/
+*.py[co]
+*.tmp
+*.synctmp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Real reports, ledgers and settings live in the reports folder, never in this public repo.
+/RTS-*
+ledger.json
+settings.json

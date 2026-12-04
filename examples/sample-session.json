@@ -1,0 +1,86 @@
+{
+  "code": "ACME",
+  "report_no": null,
+  "session": {
+    "date": "2026-12-04",
+    "start": "14:00",
+    "end": "17:15",
+    "break_minutes": 0,
+    "channel": "Microsoft Teams",
+    "attendees": [
+      "Tan Mei Ling (Acme)",
+      "Nur Aisyah Rahman (Acme)",
+      "Lim Wei Jie (Northwind)",
+      "Ahmad Faiz (Nocoly)"
+    ],
+    "summary": "Monthly remote support for the Leave Management and Asset Register apps. Three of five enquiries were solved in the session; one fix is waiting for HR confirmation and one workflow issue was escalated to the product team."
+  },
+  "persons": [
+    {
+      "name": "Tan Mei Ling",
+      "role": "HR Executive",
+      "company": "Acme Manufacturing",
+      "enquiries": [
+        {
+          "question": "How can line managers approve leave requests from their phones?",
+          "answer": "Enabled the approval node of the Leave Request workflow for the HAP mobile app and showed managers where pending approvals appear under To-do. Tested one approval end to end with a sample request.",
+          "status": "solved"
+        },
+        {
+          "question": "The leave balance does not deduct half-day leave correctly.",
+          "answer": "The Leave Days formula rounded the duration to whole days. Changed it to count 0.5 for half-day requests and recalculated the October records. Balances for three employees still need HR confirmation.",
+          "status": "partially_solved",
+          "follow_up": {
+            "action": "Confirm the recalculated balances for the three affected employees.",
+            "owner": "Tan Mei Ling (Acme)",
+            "due": "2026-12-09"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Lim Wei Jie",
+      "role": "Project Manager",
+      "company": "Northwind Solutions",
+      "enquiries": [
+        {
+          "question": "Can the asset register import 2,000 rows from Excel in one go?",
+          "answer": "Yes. Walked through the import template, the field mapping and the duplicate check on Asset Tag. A trial import of 50 rows completed without errors.",
+          "status": "solved"
+        },
+        {
+          "question": "The scheduled monthly depreciation workflow stopped running after the last update.",
+          "answer": "The workflow trigger still points to a field that was renamed. Reported to the Nocoly product team with the workflow ID and run logs. Until the fix is released, run the workflow manually at month end.",
+          "status": "escalated",
+          "ticket": "MD-58213",
+          "follow_up": {
+            "action": "Track ticket MD-58213 and confirm the fix in the Acme environment.",
+            "owner": "Ahmad Faiz (Nocoly)",
+            "due": "2026-12-18"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Nur Aisyah Rahman",
+      "role": "IT Administrator",
+      "company": "Acme Manufacturing",
+      "enquiries": [
+        {
+          "question": "How do we restrict the Finance dashboard to the finance team only?",
+          "answer": "Created a Finance role with view access to the dashboard page and removed the page from the default Member role. Verified with a test account.",
+          "status": "solved"
+        }
+      ]
+    }
+  ],
+  "next_steps": [
+    "Next monthly session: 08 January 2027, 14:00, Microsoft Teams.",
+    "Northwind to schedule the full asset import after the trial results are reviewed."
+  ],
+  "signers": {
+    "partner": {"name": "Lim Wei Jie", "designation": "Project Manager"},
+    "technical": {"name": "Ahmad Faiz", "designation": "Solutions Engineer"},
+    "end_user": {"name": "", "designation": ""}
+  }
+}
