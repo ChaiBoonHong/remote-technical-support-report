@@ -4,8 +4,6 @@ An agent skill that writes Nocoly's **Remote Technical Support Report** after a 
 session for a HAP customer: an editable Word file plus a PDF for signing, with a man-day ledger
 per contract. Works in Claude Code, Codex and Antigravity (anything that reads `SKILL.md` skills).
 
-[Sample report (fictional data)](examples/RTS-ACME-002_2026-12-04.pdf)
-
 | Page | Content |
 |---|---|
 | 1 | Ink-blue cover: title, end-user, report number, session date and time, partner, contract / PO reference |
@@ -15,6 +13,19 @@ per contract. Works in Claude Code, Codex and Antigravity (anything that reads `
 
 "PRIVATE AND CONFIDENTIAL" appears at the top of every page. The design follows the
 `nocoly-brand-design` skill.
+
+## Sample report
+
+A complete report built from [`examples/sample-session.json`](examples/sample-session.json):
+3 persons, 5 enquiries, the contract's second report. All names and companies are fictional.
+
+Download: [PDF](examples/RTS-ACME-002_2026-12-04.pdf) · [Word (.docx)](examples/RTS-ACME-002_2026-12-04.docx)
+
+| Page 1: Cover | Page 2: Man-day Summary and Session Summary |
+|---|---|
+| ![Cover page of the sample report](examples/preview/page-1.png) | ![Page 2: man-day figures, usage bar, man-day statement, session outcome](examples/preview/page-2.png) |
+| **Page 3: Session Record** | **Page 4: Follow-up Actions, Next Steps, Sign-off** |
+| ![Page 3: person enquiries with questions, answers and status](examples/preview/page-3.png) | ![Page 4: follow-up actions, next steps and sign-off blocks](examples/preview/page-4.png) |
 
 ## Requirements
 
