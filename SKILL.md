@@ -55,13 +55,36 @@ Scripts live in `scripts/`; run them as `python <skill>/scripts/rts.py ...`.
 - Never add decoration (icons, colour blocks, extra borders, shadows). Status stays a text label:
   no green / amber / red, because the brand does not use functional colours by default.
 
-## 1. First run on a PC
+## 1. First run on a PC: check, then help install what is missing
+
+Do this on first use, and whenever a command reports a missing package, font, logo or PDF engine.
+The user may have installed the skill without any of its requirements; get them working instead of
+stopping.
+
+1. **Python.** Run `python --version` (or `python3 --version`). If it is missing or older than 3.10,
+   tell the user and offer to install it: Windows `winget install -e --id Python.Python.3.12`,
+   macOS `brew install python@3.12`, Linux `sudo apt install -y python3 python3-pip`. Run it only
+   after they agree, then open a new shell.
+2. **Check.** `python scripts/rts.py doctor` lists each requirement as OK or MISSING, with the fix.
+   It installs nothing.
+3. **Ask once, then install.** If anything is missing, tell the user in one message what is
+   missing and what you will install, and ask once. With their OK run
+   `python scripts/rts.py setup`. For the current user only, with no admin rights, it installs:
+   - the Python packages `python-docx`, `pymupdf`, `fonttools`, `lxml` (pip);
+   - the Inter fonts bundled in `assets/fonts/inter` (SIL OFL 1.1, checksums in `SOURCE.json`;
+     an existing different version is never overwritten);
+   - the `nocoly-brand-design` skill (git clone of github.com/mingdaocom/mingdao-brand-skill),
+     linked into Claude Code and Antigravity. It supplies the logo and the design rules.
+4. **System programs** that setup does not install: a PDF engine (LibreOffice, or Word) and Git.
+   Give the command `doctor` prints (Windows: `winget install -e --id TheDocumentFoundation.LibreOffice`)
+   and run it only after the user agrees. If the installer asks to accept a licence or approve an
+   admin prompt, the user does that themselves.
+5. Run `doctor` again and continue when it says **Ready**.
+
+Then:
 
 - `python scripts/rts.py root` prints the reports folder: `<OneDrive for Business>\Remote Support
   Reports` by default. Override with `--root <folder>` or the `RTS_REPORTS_ROOT` variable.
-- Needs Python 3.10+ with `python-docx`, `PyMuPDF`, `fontTools`, `lxml`; static Inter fonts
-  installed (Regular, Medium, Bold; the build stops and says so if they are missing); LibreOffice
-  (default PDF engine) or Word.
 - Default Technical signer: ask the user once for their name and designation, then
   `rts.py settings --technical-name "..." --technical-designation "..."`.
 
@@ -178,6 +201,8 @@ OVERRUN, NO PURCHASE, LATER REPORTS, Escalated without a ticket.
 
 | Command | Does |
 |---|---|
+| `rts.py doctor` | check every requirement; installs nothing |
+| `rts.py setup` | install the missing packages, fonts and brand skill for the current user |
 | `rts.py root` | print the reports folder |
 | `rts.py settings [--technical-name --technical-designation --low-balance-ratio]` | show or set defaults (the Technical company is fixed: Nocoly Sdn. Bhd.) |
 | `rts.py init --code --end-user --partner --purchased --ref --purchase-date [--opening-used]` | new contract ledger |

@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Remote Technical Support Report - ledger, DOCX + PDF build and QA.
 
+  python rts.py doctor                       check every requirement; installs nothing
+  python rts.py setup                        install what is missing for this user (packages, fonts, brand skill)
   python rts.py root                         where reports and ledgers live
   python rts.py settings [--technical-name N --technical-designation D]   (Technical = Nocoly Sdn. Bhd.)
   python rts.py init --code ACME --end-user "..." --partner "..." --purchased 10 --ref PO-1 --purchase-date 2026-10-01
@@ -43,6 +45,25 @@ def _fail(msg, code=2):
 
 def cmd_root(a, root):
     _out(str(root))
+
+
+def cmd_doctor(a, root):
+    import rts_setup
+
+    _out("Remote Technical Support Report: requirements")
+    ready = rts_setup.report(rts_setup.check(), _out)
+    _out(f"Reports folder: {root}")
+    sys.exit(0 if ready else 1)
+
+
+def cmd_setup(a, root):
+    import rts_setup
+
+    _out("Installing what is missing (current user only, no admin rights needed)...")
+    items = rts_setup.setup(_out)
+    _out("")
+    _out("Remote Technical Support Report: requirements")
+    sys.exit(0 if rts_setup.report(items, _out) else 1)
 
 
 def cmd_settings(a, root):
@@ -162,9 +183,14 @@ def cmd_preview(a, root):
 
 def cmd_build(a, root):
     import rts_brand as B
-    from rts_docx import write_report
     from rts_pdf import PdfError, to_pdf
-    from rts_qa import run_qa
+    try:
+        from rts_docx import write_report
+        from rts_qa import run_qa
+        import fitz  # noqa: F401  (PDF checks)
+    except ImportError as e:
+        _fail(f"Python package missing ({e.name}). Run: python scripts/rts.py doctor, then "
+              "python scripts/rts.py setup (with the user's OK).")
 
     src = Path(a.session)
     session, ledger, settings, res = _load_session(src, root, a.allow_duplicate)
@@ -275,6 +301,8 @@ def main(argv=None):
     ap.add_argument("--root", help="reports folder (default: OneDrive for Business / Remote Support Reports)")
     sub = ap.add_subparsers(dest="cmd", required=True)
 
+    sub.add_parser("doctor")
+    sub.add_parser("setup")
     sub.add_parser("root")
     p = sub.add_parser("settings")
     p.add_argument("--technical-name")

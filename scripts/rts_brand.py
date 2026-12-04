@@ -114,8 +114,8 @@ def find_logo(dark: bool = False) -> Path:
         if p.is_file():
             return p
     raise BrandError(
-        "Nocoly logo not found. Install the nocoly-brand-design skill, or set NOCOLY_BRAND_DESIGN_DIR "
-        f"to its folder (looked for {name})."
+        f"Nocoly logo not found (looked for {name}): the nocoly-brand-design skill is missing. With the "
+        "user's OK, run: python scripts/rts.py setup (it clones the skill). Or set NOCOLY_BRAND_DESIGN_DIR."
     )
 
 
@@ -180,7 +180,8 @@ def pick_fonts() -> dict:
                 "files": {"regular": regular, "bold": bold, "medium": med},
             }
     raise BrandError(
-        "Inter is not installed as static fonts (Regular, Medium and Bold faces). Word cannot use the "
-        "variable font alone. Install the static Inter TTFs (SIL OFL, https://rsms.me/inter/) for the "
-        "current user, then run again. Do not substitute another font (nocoly-brand-design, nocoly.md 3.5)."
+        "Inter is not installed as static fonts (Regular, Medium and Bold faces); Word cannot use the "
+        "variable font alone. With the user's OK, run: python scripts/rts.py setup (it installs the "
+        "bundled Inter fonts, SIL OFL, for the current user). Do not substitute another font "
+        "(nocoly-brand-design, nocoly.md 3.5)."
     )

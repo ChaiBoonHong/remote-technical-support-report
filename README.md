@@ -34,6 +34,19 @@ Download: [PDF](examples/RTS-ACME-002_2026-12-04.pdf) · [Word (.docx)](examples
 - LibreOffice (default PDF engine) or Microsoft Word
 - The `nocoly-brand-design` skill installed beside this one (the logo is read from it)
 
+You don't have to set these up by hand. On first use the agent runs `python scripts/rts.py doctor`,
+tells you what is missing, and with your OK runs `python scripts/rts.py setup`. For your user
+account only, with no admin rights, that installs the Python packages, the Inter fonts bundled in
+[`assets/fonts/inter`](assets/fonts/inter) (SIL Open Font License, see `OFL.txt`) and the
+`nocoly-brand-design` skill. Python and LibreOffice are system programs: the agent shows the install
+command (for example `winget install -e --id TheDocumentFoundation.LibreOffice`) and runs it only if
+you agree.
+
+```bash
+python scripts/rts.py doctor   # what is missing; installs nothing
+python scripts/rts.py setup    # install what it can for the current user
+```
+
 ## Install
 
 Clone once, then point each agent at the same folder so one update reaches all of them.

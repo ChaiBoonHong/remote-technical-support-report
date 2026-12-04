@@ -1,0 +1,31 @@
+{
+  "family": "Inter, static 18pt optical-size instances (Regular 400, Medium 500, Bold 700)",
+  "version": "Version 4.001;git-66647c0bb",
+  "origin": "Google Fonts distribution of Inter (https://fonts.google.com/specimen/Inter), static/ folder",
+  "upstream": "https://github.com/rsms/inter",
+  "license": "SIL Open Font License 1.1, see OFL.txt. Unmodified; original font names kept.",
+  "why": "Word and LibreOffice need static faces; the nocoly-brand-design skill ships Inter only as web WOFF2.",
+  "files": {
+    "Inter_18pt-Regular.ttf": {
+      "sha256": "3e5f90a0138b38de4cf4d779ad78391974ea1df776b9164842bdcbb60ce383c5",
+      "bytes": 342680,
+      "family": "Inter 18pt",
+      "style": "Regular",
+      "full_name": "Inter 18pt Regular"
+    },
+    "Inter_18pt-Medium.ttf": {
+      "sha256": "7c7206c451a89a8fa8f38f3c217f67e60b830db9e21645e36155cc62cd1f9903",
+      "bytes": 343200,
+      "family": "Inter 18pt Medium",
+      "style": "Regular",
+      "full_name": "Inter 18pt Medium"
+    },
+    "Inter_18pt-Bold.ttf": {
+      "sha256": "30a5c45ec23a594af2effe8d3b589ad22c2dede27441050a1604d00ff82fd0dc",
+      "bytes": 344152,
+      "family": "Inter 18pt",
+      "style": "Bold",
+      "full_name": "Inter 18pt Bold"
+    }
+  }
+}
